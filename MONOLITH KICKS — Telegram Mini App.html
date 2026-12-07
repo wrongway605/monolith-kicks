@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MONOLITH KICKS — Archive Sneaker Store</title>
+
+  <!-- Official Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Design System Configuration (Apple Liquid Glass Monochrome Tokens) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#080A0E',
+            charcoal: '#0B0E14',
+            graphite: 'rgba(18, 22, 31, 0.72)',
+            ink: '#F8FAFC',
+            muted: '#94A3B8',
+            subtle: '#64748B',
+          },
+          boxShadow: {
+            'glass': 'inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -14px rgba(0, 0, 0, 0.72)',
+            'glass-sm': 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -8px rgba(0, 0, 0, 0.6)',
+            'glass-nav': 'inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px -8px rgba(0, 0, 0, 0.9)',
+            'glass-sheet': 'inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 -24px 60px rgba(0, 0, 0, 0.85)',
+            'cta': 'inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 28px -6px rgba(248, 250, 252, 0.18)',
+          },
+          borderRadius: {
+            'card': '22px',
+            'sheet': '24px',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-[#080A0E] text-[#F8FAFC] font-sans antialiased selection:bg-white/20 selection:text-white overflow-x-hidden min-h-screen">
+
+  <!-- Ambient Monochrome Light Field (Creates Refraction Depth Under Frosted Liquid Glass) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[140vw] max-w-[680px] h-[340px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.085)_0%,rgba(148,163,184,0.03)_45%,transparent_72%)] blur-2xl"></div>
+    <div class="absolute top-[38vh] -left-24 w-[280px] h-[280px] rounded-full bg-[radial-gradient(circle,rgba(226,232,240,0.055)_0%,transparent_70%)] blur-3xl"></div>
+    <div class="absolute bottom-[10vh] -right-24 w-[320px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(203,213,225,0.05)_0%,transparent_70%)] blur-3xl"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,10,14,0.25)_0%,rgba(11,14,20,0.65)_60%,rgba(8,10,14,0.95)_100%)]"></div>
+  </div>
+
+  <!-- Main Responsive Container (Mobile-First Telegram Viewport) -->
+  <div id="app-shell" class="relative z-10 max-w-[480px] mx-auto min-h-screen flex flex-col pb-32 px-4 pt-5 origin-top transition-[transform,opacity] duration-[460ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform">
+
+    <!-- Clean iOS-Style Active Tab Header (Animated on Tab Change) -->
+    <header id="page-header" class="mb-5 px-1 transition-all duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform">
+      <div class="flex items-end justify-between gap-3">
+        <div class="min-w-0">
+          <p id="page-eyebrow" class="text-[11px] uppercase tracking-[0.18em] text-[#94A3B8] font-medium truncate">MONOLITH KICKS</p>
+          <h1 id="page-title" class="text-[28px] font-semibold tracking-tight text-[#F8FAFC] leading-tight mt-0.5 truncate">Каталог</h1>
+        </div>
+        <span id="page-meta" class="font-mono text-[11px] text-[#94A3B8] pb-1.5 shrink-0">08 ПОЗ.</span>
+      </div>
+    </header>
+
+    <!-- Dynamic View Container -->
+    <main id="main-content" class="flex-1">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: CATALOG                                           -->
+      <!-- ========================================================= -->
+      <section id="view-catalog" class="space-y-4 transition-opacity duration-300">
+
+        <!-- Minimalist Glass Search Bar -->
+        <div class="relative">
+          <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#94A3B8]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.2 16.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Поиск модели, бренда или артикула..."
+            autocomplete="off"
+            class="w-full h-12 pl-11 pr-11 bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-full text-[13px] text-[#F8FAFC] placeholder-[#64748B] shadow-glass-sm focus:outline-none focus:border-white/25 transition-colors"
+          />
+          <button
+            id="search-clear"
+            type="button"
+            aria-label="Очистить поиск"
+            class="hidden absolute inset-y-0 right-3 my-auto w-7 h-7 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-[#CBD5E1] transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Brand Filter Pills (Horizontal Glass Capsules) -->
+        <div id="brand-filters" class="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Фильтр по брендам">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalog-grid" class="grid grid-cols-2 gap-3">
+          <!-- Product cards rendered dynamically -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="catalog-empty" class="hidden bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-8 text-center shadow-glass">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#94A3B8]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.2 16.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="text-[14px] font-medium text-[#F8FAFC]">Ничего не найдено</p>
+          <p class="text-[12px] text-[#94A3B8] mt-1">Попробуйте изменить запрос или сбросить фильтр бренда.</p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="mt-4 px-5 py-2.5 rounded-full bg-white/[0.07] border border-white/15 text-[12px] font-medium text-[#F8FAFC] active:scale-95 transition-transform"
+          >
+            Сбросить фильтры
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: FAVORITES                                         -->
+      <!-- ========================================================= -->
+      <section id="view-favorites" class="hidden space-y-4 transition-opacity duration-300">
+        <div id="favorites-grid" class="grid grid-cols-2 gap-3"></div>
+
+        <div id="favorites-empty" class="hidden bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-9 text-center shadow-glass">
+          <div class="w-12 h-12 mx-auto mb-3.5 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#94A3B8]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8.1 3.7 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.3 0 5.4 3.1 4.2 6.3-1.7 4.5-9.2 9.2-9.2 9.2z" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="text-[14px] font-medium text-[#F8FAFC]">Список избранного пуст</p>
+          <p class="text-[12px] text-[#94A3B8] mt-1">Отмечайте интересные пары в каталоге для быстрого доступа.</p>
+          <button
+            type="button"
+            data-goto="catalog"
+            class="mt-5 px-6 py-2.5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] text-[12px] font-semibold shadow-cta active:scale-95 transition-transform"
+          >
+            Перейти в каталог
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: CART                                              -->
+      <!-- ========================================================= -->
+      <section id="view-cart" class="hidden space-y-4 transition-opacity duration-300">
+        <!-- Cart Items Container -->
+        <div id="cart-items" class="space-y-3"></div>
+
+        <!-- Cart Checkout Panel (Hidden When Empty) -->
+        <div id="cart-checkout-panel" class="hidden space-y-4">
+
+          <!-- Delivery Method Selector -->
+          <div class="bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-4 shadow-glass">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[12px] font-medium uppercase tracking-[0.14em] text-[#94A3B8]">Способ доставки</span>
+              <span class="font-mono text-[10px] text-[#64748B]">МОСКВА / РФ</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5" id="delivery-options">
+              <!-- Courier Option -->
+              <button
+                type="button"
+                data-delivery="courier"
+                class="delivery-option text-left p-3.5 rounded-[18px] border transition-all active:scale-[0.98]"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <svg class="w-4 h-4 text-[#F8FAFC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="2" y="7" width="13" height="10" rx="1.5" />
+                    <path d="M15 10h4l3 3v4h-7V10z" />
+                    <circle cx="6.5" cy="18.5" r="1.5" />
+                    <circle cx="17.5" cy="18.5" r="1.5" />
+                  </svg>
+                  <span class="delivery-radio w-4 h-4 rounded-full border border-white/25 flex items-center justify-center"></span>
+                </div>
+                <p class="text-[13px] font-medium text-[#F8FAFC]">Курьер</p>
+                <p class="font-mono text-[11px] text-[#94A3B8] mt-0.5">900 ₽ · 1–2 ДН.</p>
+              </button>
+
+              <!-- Pickup Point Option -->
+              <button
+                type="button"
+                data-delivery="pickup"
+                class="delivery-option text-left p-3.5 rounded-[18px] border transition-all active:scale-[0.98]"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <svg class="w-4 h-4 text-[#F8FAFC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 1 1 18.5 10c0 5.4-6.5 11-6.5 11z" />
+                    <circle cx="12" cy="10" r="2.2" />
+                  </svg>
+                  <span class="delivery-radio w-4 h-4 rounded-full border border-white/25 flex items-center justify-center"></span>
+                </div>
+                <p class="text-[13px] font-medium text-[#F8FAFC]">ПВЗ</p>
+                <p class="font-mono text-[11px] text-[#94A3B8] mt-0.5">0 ₽ · СЕГОДНЯ</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Order Summary & Checkout CTA -->
+          <div class="bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-4 shadow-glass space-y-3">
+            <div class="space-y-2 text-[12px]">
+              <div class="flex items-center justify-between text-[#94A3B8]">
+                <span>Товары</span>
+                <span id="summary-subtotal" class="font-mono text-[#E2E8F0]">0 ₽</span>
+              </div>
+              <div class="flex items-center justify-between text-[#94A3B8]">
+                <span>Экспертиза подлинности</span>
+                <span class="font-mono text-[#E2E8F0]">0 ₽</span>
+              </div>
+              <div class="flex items-center justify-between text-[#94A3B8]">
+                <span id="summary-delivery-label">Доставка (Курьер)</span>
+                <span id="summary-delivery" class="font-mono text-[#E2E8F0]">900 ₽</span>
+              </div>
+            </div>
+
+            <div class="h-px bg-white/10"></div>
+
+            <div class="flex items-baseline justify-between pt-0.5">
+              <span class="text-[13px] font-medium text-[#F8FAFC]">Итого к оплате</span>
+              <span id="summary-total" class="font-mono text-[20px] font-semibold tracking-tight text-[#F8FAFC]">0 ₽</span>
+            </div>
+
+            <button
+              id="checkout-btn"
+              type="button"
+              class="w-full h-13 py-3.5 mt-2 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] text-[14px] font-semibold tracking-wide shadow-cta active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            >
+              <span>Оформить заказ</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Empty State -->
+        <div id="cart-empty" class="hidden bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-9 text-center shadow-glass">
+          <div class="w-12 h-12 mx-auto mb-3.5 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#94A3B8]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 8h12l-1 11a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8z" />
+              <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+            </svg>
+          </div>
+          <p class="text-[14px] font-medium text-[#F8FAFC]">Корзина пуста</p>
+          <p class="text-[12px] text-[#94A3B8] mt-1">Выберите редкую пару и размер в каталоге MONOLITH KICKS.</p>
+          <button
+            type="button"
+            data-goto="catalog"
+            class="mt-5 px-6 py-2.5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] text-[12px] font-semibold shadow-cta active:scale-95 transition-transform"
+          >
+            Открыть каталог
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: PROFILE & ORDERS                                  -->
+      <!-- ========================================================= -->
+      <section id="view-profile" class="hidden space-y-4 transition-opacity duration-300">
+
+        <!-- User Identity Glass Card -->
+        <div class="bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[24px] p-5 shadow-glass">
+          <div class="flex items-center gap-3.5">
+            <div id="profile-avatar" class="w-14 h-14 rounded-full bg-gradient-to-b from-white/15 to-white/[0.04] border border-white/15 flex items-center justify-center font-mono text-[18px] font-semibold text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] overflow-hidden shrink-0">
+              Г
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="profile-name" class="text-[17px] font-semibold text-[#F8FAFC] truncate">Гость</p>
+              <p id="profile-username" class="font-mono text-[12px] text-[#94A3B8] truncate mt-0.5">@guest</p>
+            </div>
+            <button
+              id="open-edit-profile-btn"
+              type="button"
+              class="shrink-0 px-3.5 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-[11px] font-medium text-[#F8FAFC] shadow-glass-sm active:scale-95 transition-all"
+            >
+              Изменить
+            </button>
+          </div>
+
+          <!-- Contact Details (Monospace) -->
+          <div class="mt-4 pt-3.5 border-t border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#64748B]">Телефон</span>
+              <span id="profile-phone" class="font-mono text-[12px] text-[#E2E8F0] truncate">+79999999999</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#64748B]">Почта</span>
+              <span id="profile-email" class="font-mono text-[12px] text-[#E2E8F0] truncate">holymoly@gmail.com</span>
+            </div>
+          </div>
+
+          <!-- Stats Bar -->
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-white/10">
+            <div class="bg-white/[0.03] border border-white/[0.07] rounded-[16px] p-3 text-center">
+              <p id="stat-orders" class="font-mono text-[15px] font-semibold text-[#F8FAFC]">01</p>
+              <p class="text-[10px] uppercase tracking-wider text-[#94A3B8] mt-0.5">Заказы</p>
+            </div>
+            <div class="bg-white/[0.03] border border-white/[0.07] rounded-[16px] p-3 text-center">
+              <p id="stat-favorites" class="font-mono text-[15px] font-semibold text-[#F8FAFC]">00</p>
+              <p class="text-[10px] uppercase tracking-wider text-[#94A3B8] mt-0.5">Избранное</p>
+            </div>
+            <div class="bg-white/[0.03] border border-white/[0.07] rounded-[16px] p-3 text-center">
+              <p id="stat-spent" class="font-mono text-[15px] font-semibold text-[#F8FAFC]">39.5K</p>
+              <p class="text-[10px] uppercase tracking-wider text-[#94A3B8] mt-0.5">Выкуп ₽</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders History Header -->
+        <div class="flex items-center justify-between px-1 pt-1">
+          <h3 class="text-[12px] font-medium uppercase tracking-[0.16em] text-[#94A3B8]">История заказов</h3>
+          <span id="orders-summary-count" class="font-mono text-[10px] text-[#64748B]">01 ЗАКАЗ</span>
+        </div>
+
+        <!-- Orders List -->
+        <div id="orders-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING LIQUID GLASS PILL BOTTOM NAVIGATION              -->
+  <!-- ========================================================= -->
+  <nav
+    id="bottom-nav"
+    aria-label="Основная навигация"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[448px] bg-[rgba(14,18,26,0.78)] backdrop-blur-[20px] border border-white/[0.12] rounded-full p-1.5 shadow-glass-nav translate-y-24 opacity-0 transition-all duration-[540ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform"
+  >
+    <div class="grid grid-cols-4 gap-1">
+      <!-- Tab: Catalog -->
+      <button type="button" data-tab="catalog" class="nav-tab relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200">
+        <svg class="w-[19px] h-[19px] mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+        </svg>
+        <span class="text-[10px] font-medium tracking-tight">Каталог</span>
+      </button>
+
+      <!-- Tab: Favorites -->
+      <button type="button" data-tab="favorites" class="nav-tab relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200">
+        <div class="relative">
+          <svg class="w-[19px] h-[19px] mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M12 20.2s-7.2-4.5-8.9-8.9C2 8.2 4 5.2 7.2 5.2c1.8 0 3.5 1 4.8 2.6 1.3-1.6 3-2.6 4.8-2.6 3.2 0 5.2 3 4.1 6.1-1.7 4.4-8.9 8.9-8.9 8.9z" stroke-linejoin="round" />
+          </svg>
+          <span id="nav-fav-dot" class="hidden absolute -top-0.5 -right-1.5 w-1.5 h-1.5 rounded-full bg-[#F8FAFC]"></span>
+        </div>
+        <span class="text-[10px] font-medium tracking-tight">Избранное</span>
+      </button>
+
+      <!-- Tab: Cart (with JetBrains Mono Counter) -->
+      <button type="button" data-tab="cart" class="nav-tab relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200">
+        <div class="relative">
+          <svg class="w-[19px] h-[19px] mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M6 8h12l-1 11a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8z" />
+            <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+          </svg>
+          <span
+            id="nav-cart-badge"
+            class="hidden absolute -top-1.5 -right-3 min-w-[17px] h-[17px] px-1 rounded-full bg-[#F8FAFC] text-[#080A0E] font-mono text-[10px] font-semibold flex items-center justify-center leading-none shadow-sm"
+          >0</span>
+        </div>
+        <span class="text-[10px] font-medium tracking-tight">Корзина</span>
+      </button>
+
+      <!-- Tab: Profile / Orders -->
+      <button type="button" data-tab="profile" class="nav-tab relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200">
+        <svg class="w-[19px] h-[19px] mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+          <circle cx="12" cy="8.5" r="3.5" />
+          <path d="M5 19.5c1.5-3.3 4.2-5 7-5s5.5 1.7 7 5" stroke-linecap="round" />
+        </svg>
+        <span class="text-[10px] font-medium tracking-tight">Профиль</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- PRODUCT DETAIL BOTTOM SHEET MODAL                         -->
+  <!-- ========================================================= -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <!-- Dimmed & Softly Blurred Backdrop -->
+    <div id="modal-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)]"></div>
+
+    <!-- Sliding Glass Drawer (Native iOS Cubic-Bezier Physics) -->
+    <div
+      id="modal-sheet"
+      class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] max-h-[92vh] bg-[rgba(14,18,26,0.94)] backdrop-blur-[24px] border-t border-x border-white/[0.14] rounded-t-[24px] shadow-glass-sheet flex flex-col translate-y-full transition-transform duration-[460ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform"
+    >
+      <!-- Swipe Handle & Close Row -->
+      <div id="modal-drag-area" class="pt-3 pb-2.5 px-5 flex items-center justify-between shrink-0 cursor-grab active:cursor-grabbing">
+        <span id="modal-drop-badge" class="font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[#CBD5E1]">ARCHIVE</span>
+        <div class="w-10 h-1 rounded-full bg-white/25"></div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Закрыть карточку товара"
+          class="w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#CBD5E1] active:scale-90 transition-transform"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Modal Body -->
+      <div class="overflow-y-auto px-5 pb-6 space-y-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+        <!-- Enlarged Swipeable Photo Gallery -->
+        <div class="relative rounded-[20px] bg-[#0B0E14] border border-white/10 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+          <!-- Top Meta Overlays -->
+          <div class="pointer-events-none absolute top-3 inset-x-3 z-20 flex items-center justify-between">
+            <span id="modal-sku" class="font-mono text-[10px] tracking-wider px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/10 text-[#E2E8F0]">MN-NK-095</span>
+            <button
+              id="modal-fav-btn"
+              type="button"
+              aria-label="Добавить в избранное"
+              class="pointer-events-auto w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center text-[#CBD5E1] active:scale-90 transition-all"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 20.2s-7.2-4.5-8.9-8.9C2 8.2 4 5.2 7.2 5.2c1.8 0 3.5 1 4.8 2.6 1.3-1.6 3-2.6 4.8-2.6 3.2 0 5.2 3 4.1 6.1-1.7 4.4-8.9 8.9-8.9 8.9z" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Horizontal Snap Gallery Track -->
+          <div
+            id="modal-gallery-track"
+            class="flex w-full h-64 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <!-- Slides injected via JS -->
+          </div>
+
+          <!-- Subtle Bottom Vignette -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080A0E]/85 via-[#080A0E]/35 to-transparent z-10"></div>
+
+          <!-- Bottom Gallery Overlay: Colorway, Interactive Dots, Counter -->
+          <div class="absolute bottom-3 inset-x-3.5 z-20 flex items-center justify-between gap-2">
+            <span id="modal-colorway" class="font-mono text-[10px] text-[#CBD5E1] truncate">OBSIDIAN / CARBON</span>
+            <div id="modal-gallery-dots" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 shrink-0">
+              <!-- Dots injected via JS -->
+            </div>
+            <span id="modal-gallery-counter" class="font-mono text-[10px] text-[#CBD5E1] shrink-0">01/03</span>
+          </div>
+        </div>
+
+        <!-- Title & Price -->
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p id="modal-brand" class="text-[11px] uppercase tracking-[0.18em] text-[#94A3B8] font-medium">NIKE</p>
+            <h2 id="modal-title" class="text-[20px] font-semibold tracking-tight text-[#F8FAFC] leading-snug mt-0.5">Air Max 95</h2>
+          </div>
+          <div class="text-right shrink-0">
+            <p id="modal-price" class="font-mono text-[19px] font-semibold text-[#F8FAFC]">38 900 ₽</p>
+            <p class="font-mono text-[10px] text-[#64748B] mt-0.5">В НАЛИЧИИ</p>
+          </div>
+        </div>
+
+        <!-- EU Size Selector (38–44 EU) -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[12px] font-medium text-[#F8FAFC]">Выберите размер</span>
+            <span id="modal-selected-size-label" class="font-mono text-[11px] text-[#94A3B8]">EU 41</span>
+          </div>
+          <div id="modal-sizes" class="grid grid-cols-7 gap-1.5">
+            <!-- Size pills 38..44 rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Materials & Specs Block -->
+        <div class="bg-white/[0.03] border border-white/[0.08] rounded-[18px] p-4 space-y-2.5">
+          <p class="text-[11px] uppercase tracking-[0.15em] text-[#94A3B8] font-medium">Материалы и конструкция</p>
+          <p id="modal-materials" class="text-[13px] leading-relaxed text-[#CBD5E1]"></p>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/[0.07]">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-[#64748B]">Релиз</p>
+              <p id="modal-release" class="font-mono text-[11px] text-[#E2E8F0] mt-0.5">AW 2025</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-[#64748B]">Комплектация</p>
+              <p class="font-mono text-[11px] text-[#E2E8F0] mt-0.5">OG BOX + TAG</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Action Bar -->
+      <div class="p-4 pt-3 border-t border-white/10 bg-[rgba(11,14,20,0.85)] backdrop-blur-md shrink-0">
+        <button
+          id="modal-add-to-cart"
+          type="button"
+          class="w-full py-3.5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] text-[14px] font-semibold tracking-wide shadow-cta active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
+        >
+          <span>Добавить в корзину</span>
+          <span class="w-1 h-1 rounded-full bg-[#080A0E]/40"></span>
+          <span id="modal-cta-price" class="font-mono text-[13px]">38 900 ₽</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ORDER CONFIRMATION RECEIPT MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" aria-hidden="true" role="dialog" aria-modal="true">
+    <div id="receipt-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-[10px]"></div>
+
+    <div class="relative z-10 w-full max-w-[420px] bg-[rgba(16,20,29,0.92)] backdrop-blur-[24px] border border-white/15 rounded-[24px] p-6 shadow-glass-sheet">
+      <!-- Monochrome Checkmark Emblem -->
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-b from-white/15 to-white/[0.04] border border-white/20 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]">
+        <svg class="w-7 h-7 text-[#F8FAFC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 13l4.2 4.2L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="text-center">
+        <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#94A3B8]">Заказ подтверждён</p>
+        <h2 class="text-[20px] font-semibold text-[#F8FAFC] mt-1">Спасибо за покупку</h2>
+        <p class="text-[12px] text-[#94A3B8] mt-1">Данные переданы в Telegram. Статус доступен в разделе «Профиль».</p>
+      </div>
+
+      <!-- Digital Receipt Box -->
+      <div class="mt-5 bg-white/[0.03] border border-white/10 rounded-[18px] p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] text-[#94A3B8]">Номер чека</span>
+          <button
+            id="copy-receipt-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold text-[#F8FAFC] px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 active:scale-95 transition-transform"
+          >
+            <span id="receipt-number">#ML-2026-0000</span>
+            <svg class="w-3.5 h-3.5 text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[12px]">
+          <span class="text-[#94A3B8]">Дата</span>
+          <span id="receipt-date" class="font-mono text-[#E2E8F0]">--</span>
+        </div>
+        <div class="flex items-center justify-between text-[12px]">
+          <span class="text-[#94A3B8]">Доставка</span>
+          <span id="receipt-delivery" class="font-mono text-[#E2E8F0]">Курьер</span>
+        </div>
+        <div class="h-px bg-white/10 my-1"></div>
+        <div id="receipt-items" class="space-y-1.5 max-h-28 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
+        <div class="h-px bg-white/10 my-1"></div>
+        <div class="flex items-center justify-between pt-0.5">
+          <span class="text-[12px] font-medium text-[#F8FAFC]">Итого</span>
+          <span id="receipt-total" class="font-mono text-[16px] font-semibold text-[#F8FAFC]">0 ₽</span>
+        </div>
+      </div>
+
+      <!-- Receipt Actions -->
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button
+          id="receipt-to-orders"
+          type="button"
+          class="py-3 rounded-full bg-white/[0.06] border border-white/15 text-[12px] font-medium text-[#F8FAFC] active:scale-95 transition-transform"
+        >
+          Мои заказы
+        </button>
+        <button
+          id="receipt-close-btn"
+          type="button"
+          class="py-3 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] text-[12px] font-semibold shadow-cta active:scale-95 transition-transform"
+        >
+          В каталог
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PROFILE EDIT RIGHT SLIDE-OVER PANEL (APPLE LIQUID GLASS)  -->
+  <!-- ========================================================= -->
+  <div id="profile-edit-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <!-- Dimmed & Blurred Backdrop -->
+    <div id="profile-edit-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)]"></div>
+
+    <!-- Right Sliding Frosted Glass Panel -->
+    <aside
+      id="profile-edit-panel"
+      class="absolute inset-y-0 right-0 w-full max-w-[420px] bg-[rgba(14,18,26,0.92)] backdrop-blur-[24px] border-l border-white/[0.12] shadow-glass-sheet flex flex-col translate-x-full transition-transform duration-[460ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform"
+    >
+      <!-- Panel Header -->
+      <div class="px-5 pt-5 pb-4 border-b border-white/10 flex items-center justify-between shrink-0">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#94A3B8]">Профиль</p>
+          <h2 class="text-[19px] font-semibold tracking-tight text-[#F8FAFC] mt-0.5">Редактирование</h2>
+        </div>
+        <button
+          id="profile-edit-close-btn"
+          type="button"
+          aria-label="Закрыть панель редактирования"
+          class="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#CBD5E1] active:scale-90 transition-transform"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Form Content -->
+      <form id="profile-edit-form" class="flex-1 overflow-y-auto px-5 py-5 space-y-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <!-- Avatar Picker Block -->
+        <div class="bg-white/[0.03] border border-white/10 rounded-[22px] p-4 flex items-center gap-4 shadow-glass-sm">
+          <div id="edit-avatar-preview" class="w-16 h-16 rounded-full bg-gradient-to-b from-white/15 to-white/[0.04] border border-white/15 flex items-center justify-center font-mono text-[20px] font-semibold text-[#F8FAFC] overflow-hidden shrink-0">
+            Г
+          </div>
+          <div class="min-w-0 flex-1 space-y-2">
+            <p class="text-[13px] font-medium text-[#F8FAFC]">Фотография профиля</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <label
+                for="edit-avatar-input"
+                class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-[11px] font-medium text-[#F8FAFC] active:scale-95 transition-all"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" />
+                </svg>
+                <span>Загрузить</span>
+              </label>
+              <button
+                id="edit-avatar-clear-btn"
+                type="button"
+                class="hidden px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-[#94A3B8] hover:text-[#F8FAFC] active:scale-95 transition-all"
+              >
+                Убрать фото
+              </button>
+            </div>
+            <input id="edit-avatar-input" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Name Input -->
+        <div class="space-y-1.5">
+          <label for="edit-name-input" class="block text-[11px] uppercase tracking-[0.15em] text-[#94A3B8] px-1">Имя</label>
+          <input
+            id="edit-name-input"
+            type="text"
+            maxlength="48"
+            placeholder="Введите имя"
+            autocomplete="name"
+            class="w-full h-12 px-4 bg-[rgba(18,22,31,0.72)] border border-white/10 rounded-[18px] text-[14px] text-[#F8FAFC] placeholder-[#64748B] shadow-glass-sm focus:outline-none focus:border-white/30 transition-colors"
+          />
+        </div>
+
+        <!-- Phone Input (Monospace) -->
+        <div class="space-y-1.5">
+          <label for="edit-phone-input" class="block text-[11px] uppercase tracking-[0.15em] text-[#94A3B8] px-1">Номер телефона</label>
+          <input
+            id="edit-phone-input"
+            type="tel"
+            maxlength="24"
+            placeholder="+79999999999"
+            autocomplete="tel"
+            class="w-full h-12 px-4 bg-[rgba(18,22,31,0.72)] border border-white/10 rounded-[18px] font-mono text-[13px] text-[#F8FAFC] placeholder-[#64748B] shadow-glass-sm focus:outline-none focus:border-white/30 transition-colors"
+          />
+        </div>
+
+        <!-- Email Input (Monospace) -->
+        <div class="space-y-1.5">
+          <label for="edit-email-input" class="block text-[11px] uppercase tracking-[0.15em] text-[#94A3B8] px-1">Почта</label>
+          <input
+            id="edit-email-input"
+            type="email"
+            maxlength="64"
+            placeholder="holymoly@gmail.com"
+            autocomplete="email"
+            class="w-full h-12 px-4 bg-[rgba(18,22,31,0.72)] border border-white/10 rounded-[18px] font-mono text-[13px] text-[#F8FAFC] placeholder-[#64748B] shadow-glass-sm focus:outline-none focus:border-white/30 transition-colors"
+          />
+        </div>
+      </form>
+
+      <!-- Panel Sticky Footer -->
+      <div class="p-5 pt-3.5 border-t border-white/10 bg-[rgba(11,14,20,0.88)] backdrop-blur-md space-y-2.5 shrink-0">
+        <button
+          id="save-profile-btn"
+          type="button"
+          class="w-full py-3.5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] text-[14px] font-semibold tracking-wide shadow-cta active:scale-[0.98] transition-all"
+        >
+          Сохранить
+        </button>
+        <button
+          id="reset-profile-btn"
+          type="button"
+          class="w-full py-2.5 rounded-full bg-transparent hover:bg-white/[0.04] text-[12px] font-medium text-[#94A3B8] hover:text-[#E2E8F0] active:scale-[0.98] transition-all"
+        >
+          Сбросить до данных Telegram
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LIQUID GLASS TOAST NOTIFICATION (Replaces alert())        -->
+  <!-- ========================================================= -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[rgba(20,25,35,0.88)] backdrop-blur-[20px] border border-white/15 shadow-glass-nav">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#F8FAFC]"></span>
+      <span id="toast-message" class="text-[12px] font-medium text-[#F8FAFC] whitespace-nowrap">Добавлено в корзину</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & TELEGRAM MINI APP INTEGRATION         -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. TELEGRAM WEBAPP INTEGRATION LAYER
+      --------------------------------------------------------- */
+      const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      const DEFAULT_CONTACTS = {
+        phone: '+79999999999',
+        email: 'holymoly@gmail.com'
+      };
+
+      let telegramUser = {
+        id: null,
+        first_name: 'Гость',
+        last_name: '',
+        full_name: 'Гость',
+        username: '@guest',
+        photo_url: null,
+        isTelegramEnv: false
+      };
+
+      /**
+       * Extracts 1-2 uppercase initials from a display name.
+       */
+      function getInitials(name) {
+        const cleaned = String(name || '').trim();
+        if (!cleaned) return 'Г';
+        const parts = cleaned.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+          return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+        }
+        return cleaned.charAt(0).toUpperCase();
+      }
+
+      /**
+       * Returns effective profile data prioritizing user's saved edits over Telegram/Guest defaults.
+       */
+      function getEffectiveProfile() {
+        const custom = state.profileCustom;
+        if (custom && typeof custom === 'object') {
+          const resolvedName = (custom.name && custom.name.trim()) ? custom.name.trim() : telegramUser.full_name;
+          const resolvedPhoto = custom.hasOwnProperty('photoUrl') ? custom.photoUrl : telegramUser.photo_url;
+          return {
+            name: resolvedName,
+            firstName: resolvedName.split(/\s+/)[0] || resolvedName,
+            username: telegramUser.username,
+            photoUrl: resolvedPhoto || null,
+            phone: (custom.phone && custom.phone.trim()) ? custom.phone.trim() : DEFAULT_CONTACTS.phone,
+            email: (custom.email && custom.email.trim()) ? custom.email.trim() : DEFAULT_CONTACTS.email,
+            isCustom: true
+          };
+        }
+
+        return {
+          name: telegramUser.full_name,
+          firstName: telegramUser.first_name || telegramUser.full_name,
+          username: telegramUser.username,
+          photoUrl: telegramUser.photo_url,
+          phone: DEFAULT_CONTACTS.phone,
+          email: DEFAULT_CONTACTS.email,
+          isCustom: false
+        };
+      }
+
+      /**
+       * Renders avatar image with automatic fallback to initials if photo is unavailable.
+       */
+      function renderAvatarElement(containerEl, photoUrl, displayName) {
+        if (!containerEl) return;
+        const initials = getInitials(displayName);
+        containerEl.innerHTML = '';
+
+        if (photoUrl) {
+          const img = document.createElement('img');
+          img.src = photoUrl;
+          img.alt = displayName || 'Аватар';
+          img.className = 'w-full h-full object-cover';
+          img.onerror = () => {
+            containerEl.innerHTML = '';
+            containerEl.textContent = initials;
+          };
+          containerEl.appendChild(img);
+        } else {
+          containerEl.textContent = initials;
+        }
+      }
+
+      /**
+       * Initializes Telegram WebApp viewport, theme chrome, and reads initDataUnsafe.user.
+       */
+      function initTelegramWebApp() {
+        try {
+          if (tg) {
+            tg.ready();
+            tg.expand();
+
+            // Match monochrome charcoal chrome when supported by Telegram client
+            if (typeof tg.setHeaderColor === 'function') {
+              tg.setHeaderColor('#080A0E');
+            }
+            if (typeof tg.setBackgroundColor === 'function') {
+              tg.setBackgroundColor('#080A0E');
+            }
+
+            const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+            if (user && (user.id || user.first_name || user.username)) {
+              const firstName = (user.first_name || '').trim();
+              const lastName = (user.last_name || '').trim();
+              const fullName = [firstName, lastName].filter(Boolean).join(' ') || 'Пользователь';
+              telegramUser = {
+                id: user.id ? String(user.id) : null,
+                first_name: firstName || fullName,
+                last_name: lastName,
+                full_name: fullName,
+                username: user.username ? `@${user.username}` : '',
+                photo_url: user.photo_url || null,
+                isTelegramEnv: true
+              };
+            }
+          }
+        } catch (err) {
+          console.warn('Telegram WebApp initialization fallback:', err);
+        }
+      }
+
+      /**
+       * Triggers Telegram haptic feedback safely.
+       * @param {'light'|'medium'|'heavy'} style
+       */
+      function triggerHapticImpact(style = 'light') {
+        try {
+          if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === 'function') {
+            tg.HapticFeedback.impactOccurred(style);
+          }
+        } catch (err) {
+          // Ignore haptic failures outside Telegram
+        }
+      }
+
+      /**
+       * Triggers Telegram notification haptic safely.
+       * @param {'success'|'warning'|'error'} type
+       */
+      function triggerHapticNotification(type = 'success') {
+        try {
+          if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
+            tg.HapticFeedback.notificationOccurred(type);
+          }
+        } catch (err) {
+          // Ignore outside Telegram
+        }
+      }
+
+      /* ---------------------------------------------------------
+         2. CATALOG DATASET (REAL UNSPLASH PHOTO GALLERIES)
+      --------------------------------------------------------- */
+      const BRANDS = ['Все', 'Nike', 'Adidas', 'New Balance', 'Salomon'];
+      const SIZES = [38, 39, 40, 41, 42, 43, 44];
+      const DELIVERY_COST = { courier: 900, pickup: 0 };
+
+      const FALLBACK_IMG = 'https://placehold.co/640x480/12161F/94A3B8?text=MONOLITH+KICKS';
+
+      const PRODUCTS = [
+        {
+          id: 'nk-095',
+          brand: 'Nike',
+          name: 'Air Max 95 "Obsidian Carbon"',
+          sku: 'MN-NK-095',
+          price: 38900,
+          drop: 'ARCHIVE',
+          colorway: 'OBSIDIAN / CARBON',
+          release: 'AW 2026',
+          materials: 'Матовая воловья кожа, баллистический нейлон Ripstop с водоотталкивающей пропиткой и двойная воздушная капсула Air с графитовым напылением.',
+          images: [
+            'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=900&q=85'
+          ]
+        },
+        {
+          id: 'ad-703',
+          brand: 'Adidas',
+          name: 'Yeezy 700 V3 "Dark Slate"',
+          sku: 'MN-AD-703',
+          price: 44000,
+          drop: 'VAULT',
+          colorway: 'DARK SLATE / ONYX',
+          release: 'AW 2026',
+          materials: 'Монофиламентная инженерная сетка, полупрозрачный каркас RPU с мягким внутренним свечением и скульптурная подошва из пены EVA повышенной плотности.',
+          images: [
+            'https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=85'
+          ]
+        },
+        {
+          id: 'nb-996',
+          brand: 'New Balance',
+          name: '990v6 "Titanium Grey"',
+          sku: 'MN-NB-996',
+          price: 39500,
+          drop: 'MADE IN USA',
+          colorway: 'TITANIUM / SILVER',
+          release: 'FW 2026',
+          materials: 'Премиальная ворсистая замша, дышащая сетка с титановым плетением, рефлективные вставки 3M, пена FuelCell и система стабилизации ENCAP.',
+          images: [
+            'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=900&q=85'
+          ]
+        },
+        {
+          id: 'sl-606',
+          brand: 'Salomon',
+          name: 'XT-6 GTX "Phantom Black"',
+          sku: 'MN-SL-606',
+          price: 36400,
+          drop: 'GORE-TEX',
+          colorway: 'PHANTOM / GRAPHITE',
+          release: 'AW 2026',
+          materials: 'Водонепроницаемая мембрана ePE Gore-Tex, износостойкая сетка Anti-Debris, шасси Agile Chassis System и система быстрой шнуровки Quicklace.',
+          images: [
+            'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=85'
+          ]
+        },
+        {
+          id: 'nk-301',
+          brand: 'Nike',
+          name: 'Dunk Low "Monolith Suede"',
+          sku: 'MN-NK-301',
+          price: 32500,
+          drop: 'LIMITED',
+          colorway: 'ANTHRACITE / ASH',
+          release: 'FW 2026',
+          materials: 'Тяжёлая ворсистая замша антрацитового оттенка, перфорированный мыс, кожаная подкладка и износостойкая чашеобразная подошва с круговым протектором.',
+          images: [
+            'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85'
+          ]
+        },
+        {
+          id: 'nb-196',
+          brand: 'New Balance',
+          name: '1906R "Liquid Silver"',
+          sku: 'MN-NB-196',
+          price: 34800,
+          drop: 'LIMITED',
+          colorway: 'CHROME / STEEL',
+          release: 'FW 2026',
+          materials: 'Металлизированные синтетические панели, открытая технологичная сетка Mesh, жёсткий пяточный каркас TPU и амортизирующая подошва N-ergy.',
+          images: [
+            'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85'
+          ]
+        },
+        {
+          id: 'ad-108',
+          brand: 'Adidas',
+          name: 'Samba OG "Graphite Lux"',
+          sku: 'MN-AD-108',
+          price: 26900,
+          drop: 'ESSENTIAL',
+          colorway: 'CHARCOAL / SMOKE',
+          release: 'CORE 2026',
+          materials: 'Итальянская гладкая кожа full-grain, контрастный замшевый T-образный мыс, тиснение фольгой и полупрозрачная дымчатая резиновая подошва.',
+          images: [
+            'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85'
+          ]
+        },
+        {
+          id: 'sl-412',
+          brand: 'Salomon',
+          name: 'ACS Pro "Alloy Chrome"',
+          sku: 'MN-SL-412',
+          price: 35200,
+          drop: 'TECH ARCHIVE',
+          colorway: 'ALLOY / QUARTZ',
+          release: 'AW 2026',
+          materials: 'Вентилируемая защитная структура Kurim, металлизированные накладки, формованная стелька OrthoLite и цепкий протектор All Terrain Contagrip.',
+          images: [
+            'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=85',
+            'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=900&q=85'
+          ]
+        }
+      ];
+
+      /* ---------------------------------------------------------
+         3. APPLICATION STATE & STORAGE PERSISTENCE
+      --------------------------------------------------------- */
+      const STORAGE_KEY = 'monolith_kicks_state_v2';
+
+      const defaultOrders = [
+        {
+          id: 'ML-2026-4108',
+          date: '05.12.2026, 19:14',
+          delivery: 'pickup',
+          deliveryLabel: 'ПВЗ',
+          total: 39500,
+          status: 'ВЫДАН',
+          items: [
+            { productId: 'nb-996', name: '990v6 "Titanium Grey"', brand: 'New Balance', sku: 'MN-NB-996', size: 42, qty: 1, price: 39500 }
+          ]
+        }
+      ];
+
+      let state = {
+        activeTab: 'catalog',
+        selectedBrand: 'Все',
+        searchQuery: '',
+        favorites: ['nb-996', 'sl-606'],
+        cart: [], // { productId, size, qty }
+        delivery: 'courier',
+        orders: defaultOrders,
+        profileCustom: null, // { name, photoUrl, phone, email } when user saves edits
+        profileEditOpen: false,
+        editDraftPhotoUrl: null,
+        modalProductId: null,
+        modalSelectedSize: 41,
+        lastReceipt: null
+      };
+
+      function loadPersistedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.favorites)) state.favorites = parsed.favorites;
+          if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
+          if (Array.isArray(parsed.orders) && parsed.orders.length > 0) state.orders = parsed.orders;
+          if (parsed.delivery === 'courier' || parsed.delivery === 'pickup') state.delivery = parsed.delivery;
+          if (parsed.profileCustom && typeof parsed.profileCustom === 'object') {
+            state.profileCustom = parsed.profileCustom;
+          }
+        } catch (err) {
+          console.warn('LocalStorage load skipped:', err);
+        }
+      }
+
+      function savePersistedState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            favorites: state.favorites,
+            cart: state.cart,
+            orders: state.orders,
+            delivery: state.delivery,
+            profileCustom: state.profileCustom
+          }));
+        } catch (err) {
+          console.warn('LocalStorage save skipped:', err);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. UTILITY HELPERS
+      --------------------------------------------------------- */
+      function formatPrice(value) {
+        return new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+      }
+
+      function getProductById(id) {
+        return PRODUCTS.find((p) => p.id === id);
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = message;
+
+        toast.classList.remove('opacity-0', '-translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', '-translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2100);
+      }
+
+      /**
+       * Copies text to clipboard using execCommand fallback (iFrame-safe).
+       */
+      function copyTextToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          triggerHapticImpact('light');
+          showToast(`Номер ${text} скопирован`);
+        } catch (err) {
+          showToast('Не удалось скопировать');
+        }
+      }
+
+      /**
+       * Formats compact currency value for profile stat cards (e.g. 39.5K).
+       */
+      function formatCompactSpent(amount) {
+        if (amount >= 1000000) return `${(amount / 1000000).toFixed(1)}M`;
+        if (amount >= 1000) return `${(amount / 1000).toFixed(1).replace('.0', '')}K`;
+        return String(amount);
+      }
+
+      /**
+       * Applies native iOS background scale-down and dim when any modal is active.
+       */
+      function setBackgroundDepthActive(isActive) {
+        const appShell = document.getElementById('app-shell');
+        const bottomNav = document.getElementById('bottom-nav');
+
+        if (isActive) {
+          appShell.classList.add('scale-[0.98]', 'opacity-80');
+          bottomNav.classList.add('opacity-40', 'scale-95', 'pointer-events-none');
+        } else {
+          appShell.classList.remove('scale-[0.98]', 'opacity-80');
+          bottomNav.classList.remove('opacity-40', 'scale-95', 'pointer-events-none');
+        }
+      }
+
+      /**
+       * Updates the iOS-style top header with a smooth slide-down entrance animation.
+       */
+      function updatePageHeader(animate = true) {
+        const header = document.getElementById('page-header');
+        const eyebrowEl = document.getElementById('page-eyebrow');
+        const titleEl = document.getElementById('page-title');
+        const metaEl = document.getElementById('page-meta');
+
+        const effectiveProfile = getEffectiveProfile();
+        const greetingText = effectiveProfile.firstName
+          ? `Привет, ${effectiveProfile.firstName}`
+          : 'MONOLITH KICKS';
+
+        const totalCartUnits = state.cart.reduce((sum, item) => sum + item.qty, 0);
+
+        const headerConfig = {
+          catalog: {
+            eyebrow: greetingText,
+            title: 'Каталог',
+            meta: `${String(getFilteredProducts().length).padStart(2, '0')} ПОЗ.`
+          },
+          favorites: {
+            eyebrow: 'MONOLITH KICKS',
+            title: 'Избранное',
+            meta: `${String(state.favorites.length).padStart(2, '0')} ПАР`
+          },
+          cart: {
+            eyebrow: 'ОФОРМЛЕНИЕ',
+            title: 'Корзина',
+            meta: `${totalCartUnits} ШТ.`
+          },
+          profile: {
+            eyebrow: 'ЛИЧНЫЙ КАБИНЕТ',
+            title: 'Профиль',
+            meta: `${String(state.orders.length).padStart(2, '0')} ЗАК.`
+          }
+        };
+
+        const cfg = headerConfig[state.activeTab] || headerConfig.catalog;
+        eyebrowEl.textContent = cfg.eyebrow;
+        titleEl.textContent = cfg.title;
+        metaEl.textContent = cfg.meta;
+
+        if (animate) {
+          header.classList.add('transition-none', 'opacity-0', '-translate-y-3');
+          void header.offsetHeight;
+          header.classList.remove('transition-none');
+          requestAnimationFrame(() => {
+            header.classList.remove('opacity-0', '-translate-y-3');
+          });
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. RENDERING FUNCTIONS & SWIPE GALLERY HELPERS
+      --------------------------------------------------------- */
+
+      function getFilteredProducts() {
+        const query = state.searchQuery.trim().toLowerCase();
+        return PRODUCTS.filter((p) => {
+          const matchesBrand = state.selectedBrand === 'Все' || p.brand === state.selectedBrand;
+          const matchesQuery = !query ||
+            p.name.toLowerCase().includes(query) ||
+            p.brand.toLowerCase().includes(query) ||
+            p.sku.toLowerCase().includes(query) ||
+            p.colorway.toLowerCase().includes(query);
+          return matchesBrand && matchesQuery;
+        });
+      }
+
+      /**
+       * Renders horizontal glass capsule brand filters.
+       */
+      function renderBrandFilters() {
+        const container = document.getElementById('brand-filters');
+        container.innerHTML = BRANDS.map((brand) => {
+          const isActive = state.selectedBrand === brand;
+          const classes = isActive
+            ? 'bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] font-semibold border-white/60 shadow-cta'
+            : 'bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] text-[#CBD5E1] font-medium border-white/10 shadow-glass-sm hover:border-white/20';
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-brand="${brand}"
+              class="brand-pill shrink-0 px-4 py-2 rounded-full border text-[12px] tracking-wide transition-all active:scale-95 ${classes}"
+            >
+              ${brand}
+            </button>
+          `;
+        }).join('');
+      }
+
+      /**
+       * Synchronizes gallery indicator dots based on horizontal scroll offset.
+       */
+      function syncGalleryDots(trackEl, dotsContainer, counterEl = null) {
+        const width = trackEl.clientWidth;
+        if (!width || !dotsContainer) return;
+        const total = trackEl.children.length;
+        const activeIndex = Math.max(0, Math.min(total - 1, Math.round(trackEl.scrollLeft / width)));
+
+        Array.from(dotsContainer.children).forEach((dot, idx) => {
+          if (idx === activeIndex) {
+            dot.classList.add('w-3.5', 'bg-[#F8FAFC]');
+            dot.classList.remove('w-1.5', 'bg-white/35');
+          } else {
+            dot.classList.remove('w-3.5', 'bg-[#F8FAFC]');
+            dot.classList.add('w-1.5', 'bg-white/35');
+          }
+        });
+
+        if (counterEl) {
+          counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`;
+        }
+      }
+
+      /**
+       * Generates HTML for a single Liquid Glass product card with swipeable photo gallery.
+       */
+      function buildProductCardHTML(product) {
+        const isFav = state.favorites.includes(product.id);
+        const slidesHTML = product.images.map((src, idx) => `
+          <div class="w-full h-full shrink-0 snap-center snap-always relative bg-[#0B0E14]">
+            <img
+              src="${src}"
+              alt="${product.brand} ${product.name} — фото ${idx + 1}"
+              loading="lazy"
+              draggable="false"
+              onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+              class="w-full h-full object-cover grayscale-[82%] contrast-[1.12] brightness-[0.88] select-none transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+        `).join('');
+
+        const dotsHTML = product.images.map((_, idx) => `
+          <button
+            type="button"
+            data-card-dot="${idx}"
+            aria-label="Фото ${idx + 1}"
+            class="h-1 rounded-full transition-all duration-200 ${idx === 0 ? 'w-3.5 bg-[#F8FAFC]' : 'w-1.5 bg-white/35'}"
+          ></button>
+        `).join('');
+
+        return `
+          <article
+            data-product-id="${product.id}"
+            class="product-card group relative bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-3 flex flex-col justify-between shadow-glass cursor-pointer transition-all duration-200 hover:border-white/20"
+          >
+            <!-- Top Row: SKU & Favorite Toggle -->
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="font-mono text-[9px] tracking-wider text-[#94A3B8] truncate">${product.sku}</span>
+              <button
+                type="button"
+                data-fav-toggle="${product.id}"
+                aria-label="${isFav ? 'Убрать из избранного' : 'В избранное'}"
+                class="fav-btn w-7 h-7 -mr-0.5 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center transition-all active:scale-90 ${isFav ? 'text-[#F8FAFC] bg-white/15 border-white/25' : 'text-[#64748B]'}"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 20.2s-7.2-4.5-8.9-8.9C2 8.2 4 5.2 7.2 5.2c1.8 0 3.5 1 4.8 2.6 1.3-1.6 3-2.6 4.8-2.6 3.2 0 5.2 3 4.1 6.1-1.7 4.4-8.9 8.9-8.9 8.9z" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Swipeable Sneaker Photo Frame -->
+            <div class="relative h-32 rounded-[16px] bg-[#0B0E14] border border-white/[0.08] overflow-hidden">
+              <div class="card-gallery-track flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                ${slidesHTML}
+              </div>
+              <!-- Dark Editorial Vignette -->
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0E]/75 via-transparent to-[#080A0E]/15"></div>
+              <!-- Thin Swipe Indicator Dots -->
+              <div class="card-gallery-dots absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10">
+                ${dotsHTML}
+              </div>
+            </div>
+
+            <!-- Info Block -->
+            <div class="mt-2.5 space-y-1">
+              <p class="text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">${product.brand}</p>
+              <h3 class="text-[13px] font-medium text-[#F8FAFC] leading-snug line-clamp-2 min-h-[34px]">${product.name}</h3>
+              <div class="pt-1.5 flex items-center justify-between border-t border-white/[0.07]">
+                <span class="font-mono text-[13px] font-semibold text-[#F8FAFC]">${formatPrice(product.price)}</span>
+                <span class="font-mono text-[9px] text-[#64748B]">38–44</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      /**
+       * Renders filtered catalog grid.
+       */
+      function renderCatalog() {
+        const filtered = getFilteredProducts();
+        const grid = document.getElementById('catalog-grid');
+        const empty = document.getElementById('catalog-empty');
+
+        if (state.activeTab === 'catalog') {
+          document.getElementById('page-meta').textContent = `${String(filtered.length).padStart(2, '0')} ПОЗ.`;
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = filtered.map((p) => buildProductCardHTML(p)).join('');
+        }
+      }
+
+      /**
+       * Renders favorites grid or empty state.
+       */
+      function renderFavorites() {
+        const favProducts = PRODUCTS.filter((p) => state.favorites.includes(p.id));
+        const grid = document.getElementById('favorites-grid');
+        const empty = document.getElementById('favorites-empty');
+
+        if (state.activeTab === 'favorites') {
+          document.getElementById('page-meta').textContent = `${String(favProducts.length).padStart(2, '0')} ПАР`;
+        }
+
+        if (favProducts.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = favProducts.map((p) => buildProductCardHTML(p)).join('');
+        }
+      }
+
+      /**
+       * Renders cart items, delivery method selector, and monospace totals.
+       */
+      function renderCart() {
+        const itemsContainer = document.getElementById('cart-items');
+        const checkoutPanel = document.getElementById('cart-checkout-panel');
+        const emptyState = document.getElementById('cart-empty');
+
+        const totalUnits = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        if (state.activeTab === 'cart') {
+          document.getElementById('page-meta').textContent = `${totalUnits} ШТ.`;
+        }
+
+        if (state.cart.length === 0) {
+          itemsContainer.innerHTML = '';
+          checkoutPanel.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        checkoutPanel.classList.remove('hidden');
+
+        let subtotal = 0;
+
+        itemsContainer.innerHTML = state.cart.map((item, idx) => {
+          const product = getProductById(item.productId);
+          if (!product) return '';
+          const lineTotal = product.price * item.qty;
+          subtotal += lineTotal;
+
+          return `
+            <div class="bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-3.5 shadow-glass flex gap-3.5 items-center">
+              <!-- Miniature Photo Preview -->
+              <button
+                type="button"
+                data-open-product="${product.id}"
+                class="w-20 h-20 rounded-[16px] bg-[#0B0E14] border border-white/[0.08] overflow-hidden shrink-0 relative"
+              >
+                <img
+                  src="${product.images[0]}"
+                  alt="${product.brand} ${product.name}"
+                  onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+                  class="w-full h-full object-cover grayscale-[82%] contrast-[1.12] brightness-[0.88]"
+                />
+              </button>
+
+              <!-- Item Metadata & Controls -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">${product.brand}</p>
+                    <h4 class="text-[13px] font-medium text-[#F8FAFC] truncate mt-0.5">${product.name}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    data-cart-remove="${idx}"
+                    aria-label="Удалить товар"
+                    class="w-6 h-6 rounded-full text-[#64748B] hover:text-[#F8FAFC] flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2 mt-1 font-mono text-[10px] text-[#94A3B8]">
+                  <span class="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[#E2E8F0]">EU ${item.size}</span>
+                  <span>${product.sku}</span>
+                </div>
+
+                <div class="flex items-center justify-between mt-3">
+                  <span class="font-mono text-[14px] font-semibold text-[#F8FAFC]">${formatPrice(lineTotal)}</span>
+
+                  <!-- Quantity Capsule Stepper -->
+                  <div class="inline-flex items-center bg-white/[0.05] border border-white/10 rounded-full p-0.5">
+                    <button
+                      type="button"
+                      data-cart-dec="${idx}"
+                      aria-label="Уменьшить количество"
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-[#CBD5E1] hover:bg-white/10 active:scale-90 transition-all font-mono text-[13px]"
+                    >−</button>
+                    <span class="font-mono text-[12px] text-[#F8FAFC] min-w-[24px] text-center">${item.qty}</span>
+                    <button
+                      type="button"
+                      data-cart-inc="${idx}"
+                      aria-label="Увеличить количество"
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-[#CBD5E1] hover:bg-white/10 active:scale-90 transition-all font-mono text-[13px]"
+                    >+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Update delivery option cards visual state
+        document.querySelectorAll('.delivery-option').forEach((btn) => {
+          const type = btn.getAttribute('data-delivery');
+          const active = state.delivery === type;
+          const radio = btn.querySelector('.delivery-radio');
+
+          if (active) {
+            btn.classList.add('bg-white/[0.09]', 'border-white/30', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]');
+            btn.classList.remove('bg-white/[0.02]', 'border-white/10');
+            radio.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#F8FAFC]"></span>';
+            radio.classList.add('border-white/60');
+          } else {
+            btn.classList.remove('bg-white/[0.09]', 'border-white/30', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]');
+            btn.classList.add('bg-white/[0.02]', 'border-white/10');
+            radio.innerHTML = '';
+            radio.classList.remove('border-white/60');
+          }
+        });
+
+        // Update summary numbers in JetBrains Mono
+        const deliveryFee = DELIVERY_COST[state.delivery] || 0;
+        const total = subtotal + deliveryFee;
+
+        document.getElementById('summary-subtotal').textContent = formatPrice(subtotal);
+        document.getElementById('summary-delivery-label').textContent = state.delivery === 'courier' ? 'Доставка (Курьер)' : 'Доставка (ПВЗ)';
+        document.getElementById('summary-delivery').textContent = deliveryFee === 0 ? '0 ₽' : formatPrice(deliveryFee);
+        document.getElementById('summary-total').textContent = formatPrice(total);
+      }
+
+      /**
+       * Renders Profile identity, monospace contacts, stats, and Orders history list.
+       */
+      function renderProfile() {
+        const profile = getEffectiveProfile();
+        const profileNameEl = document.getElementById('profile-name');
+        const profileUsernameEl = document.getElementById('profile-username');
+        const profileAvatarEl = document.getElementById('profile-avatar');
+        const profilePhoneEl = document.getElementById('profile-phone');
+        const profileEmailEl = document.getElementById('profile-email');
+
+        profileNameEl.textContent = profile.name;
+        if (profile.username) {
+          profileUsernameEl.textContent = profile.username;
+          profileUsernameEl.classList.remove('hidden');
+        } else {
+          profileUsernameEl.textContent = '';
+          profileUsernameEl.classList.add('hidden');
+        }
+        renderAvatarElement(profileAvatarEl, profile.photoUrl, profile.name);
+        profilePhoneEl.textContent = profile.phone;
+        profileEmailEl.textContent = profile.email;
+
+        const totalSpent = state.orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+        document.getElementById('stat-orders').textContent = String(state.orders.length).padStart(2, '0');
+        document.getElementById('stat-favorites').textContent = String(state.favorites.length).padStart(2, '0');
+        document.getElementById('stat-spent').textContent = formatCompactSpent(totalSpent);
+        document.getElementById('orders-summary-count').textContent = `${String(state.orders.length).padStart(2, '0')} ЗАК.`;
+
+        if (state.activeTab === 'profile') {
+          document.getElementById('page-meta').textContent = `${String(state.orders.length).padStart(2, '0')} ЗАК.`;
+        }
+
+        const ordersList = document.getElementById('orders-list');
+        if (state.orders.length === 0) {
+          ordersList.innerHTML = `
+            <div class="bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-6 text-center shadow-glass">
+              <p class="text-[13px] text-[#94A3B8]">У вас пока нет оформленных заказов.</p>
+            </div>
+          `;
+          return;
+        }
+
+        ordersList.innerHTML = state.orders.map((order) => `
+          <div class="bg-[rgba(18,22,31,0.72)] backdrop-blur-[18px] border border-white/10 rounded-[22px] p-4 shadow-glass space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[13px] font-semibold text-[#F8FAFC]">#${order.id}</p>
+                <p class="font-mono text-[10px] text-[#94A3B8] mt-0.5">${order.date}</p>
+              </div>
+              <span class="font-mono text-[10px] tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[#E2E8F0]">${order.status}</span>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-white/[0.08]">
+              ${order.items.map((item) => `
+                <div class="flex items-center justify-between text-[12px] gap-2">
+                  <span class="text-[#CBD5E1] truncate">${item.brand} ${item.name}</span>
+                  <span class="font-mono text-[11px] text-[#94A3B8] shrink-0">EU ${item.size} ×${item.qty}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-white/[0.08]">
+              <span class="text-[11px] text-[#94A3B8]">Способ: <span class="font-mono text-[#CBD5E1]">${order.deliveryLabel}</span></span>
+              <span class="font-mono text-[14px] font-semibold text-[#F8FAFC]">${formatPrice(order.total)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /**
+       * Updates bottom pill navigation active tab & monospace counters.
+       */
+      function renderNavigation() {
+        const totalCartItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const badge = document.getElementById('nav-cart-badge');
+        if (totalCartItems > 0) {
+          badge.textContent = totalCartItems > 99 ? '99+' : String(totalCartItems);
+          badge.classList.remove('hidden');
+          badge.classList.add('flex');
+        } else {
+          badge.classList.add('hidden');
+          badge.classList.remove('flex');
+        }
+
+        const favDot = document.getElementById('nav-fav-dot');
+        if (state.favorites.length > 0) {
+          favDot.classList.remove('hidden');
+        } else {
+          favDot.classList.add('hidden');
+        }
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const tab = btn.getAttribute('data-tab');
+          const active = tab === state.activeTab;
+          if (active) {
+            btn.classList.add('bg-white/[0.12]', 'text-[#F8FAFC]', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]');
+            btn.classList.remove('text-[#94A3B8]');
+          } else {
+            btn.classList.remove('bg-white/[0.12]', 'text-[#F8FAFC]', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]');
+            btn.classList.add('text-[#94A3B8]');
+          }
+        });
+      }
+
+      /**
+       * Switches active tab view cleanly with iOS header slide animation.
+       */
+      function switchTab(tabName) {
+        if (!['catalog', 'favorites', 'cart', 'profile'].includes(tabName)) return;
+        const changed = state.activeTab !== tabName;
+        state.activeTab = tabName;
+
+        ['catalog', 'favorites', 'cart', 'profile'].forEach((name) => {
+          const section = document.getElementById(`view-${name}`);
+          if (name === tabName) {
+            section.classList.remove('hidden');
+          } else {
+            section.classList.add('hidden');
+          }
+        });
+
+        renderNavigation();
+        if (tabName === 'catalog') renderCatalog();
+        if (tabName === 'favorites') renderFavorites();
+        if (tabName === 'cart') renderCart();
+        if (tabName === 'profile') renderProfile();
+
+        updatePageHeader(changed);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ---------------------------------------------------------
+         7. PRODUCT DETAIL BOTTOM SHEET LOGIC (NATIVE IOS PHYSICS)
+      --------------------------------------------------------- */
+      function renderModalSizes() {
+        const container = document.getElementById('modal-sizes');
+        document.getElementById('modal-selected-size-label').textContent = `EU ${state.modalSelectedSize}`;
+
+        container.innerHTML = SIZES.map((size) => {
+          const selected = state.modalSelectedSize === size;
+          const classes = selected
+            ? 'bg-gradient-to-b from-[#FFFFFF] to-[#D4DCE6] text-[#080A0E] font-semibold border-white shadow-cta'
+            : 'bg-white/[0.04] text-[#CBD5E1] border-white/10 hover:border-white/25';
+
+          return `
+            <button
+              type="button"
+              data-size="${size}"
+              class="size-btn h-11 rounded-[14px] border font-mono text-[12px] transition-all active:scale-95 ${classes}"
+            >
+              ${size}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function updateModalFavButton(productId) {
+        const isFav = state.favorites.includes(productId);
+        const btn = document.getElementById('modal-fav-btn');
+        const svg = btn.querySelector('svg');
+        if (isFav) {
+          btn.classList.add('text-[#F8FAFC]', 'bg-white/20', 'border-white/30');
+          btn.classList.remove('text-[#CBD5E1]');
+          svg.setAttribute('fill', 'currentColor');
+        } else {
+          btn.classList.remove('text-[#F8FAFC]', 'bg-white/20', 'border-white/30');
+          btn.classList.add('text-[#CBD5E1]');
+          svg.setAttribute('fill', 'none');
+        }
+      }
+
+      function openProductModal(productId) {
+        const product = getProductById(productId);
+        if (!product) return;
+
+        state.modalProductId = product.id;
+        state.modalSelectedSize = 41;
+
+        document.getElementById('modal-drop-badge').textContent = product.drop;
+        document.getElementById('modal-sku').textContent = product.sku;
+        document.getElementById('modal-colorway').textContent = product.colorway;
+        document.getElementById('modal-brand').textContent = product.brand;
+        document.getElementById('modal-title').textContent = product.name;
+        document.getElementById('modal-price').textContent = formatPrice(product.price);
+        document.getElementById('modal-cta-price').textContent = formatPrice(product.price);
+        document.getElementById('modal-materials').textContent = product.materials;
+        document.getElementById('modal-release').textContent = product.release;
+
+        // Populate enlarged swipeable photo gallery
+        const galleryTrack = document.getElementById('modal-gallery-track');
+        const galleryDots = document.getElementById('modal-gallery-dots');
+        const galleryCounter = document.getElementById('modal-gallery-counter');
+
+        galleryTrack.innerHTML = product.images.map((src, idx) => `
+          <div class="w-full h-full shrink-0 snap-center snap-always relative bg-[#0B0E14]">
+            <img
+              src="${src}"
+              alt="${product.brand} ${product.name} — ракурс ${idx + 1}"
+              draggable="false"
+              onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+              class="w-full h-full object-cover grayscale-[78%] contrast-[1.12] brightness-[0.9] select-none"
+            />
+          </div>
+        `).join('');
+
+        galleryDots.innerHTML = product.images.map((_, idx) => `
+          <button
+            type="button"
+            data-modal-dot="${idx}"
+            aria-label="Перейти к фото ${idx + 1}"
+            class="h-1.5 rounded-full transition-all duration-200 ${idx === 0 ? 'w-3.5 bg-[#F8FAFC]' : 'w-1.5 bg-white/35'}"
+          ></button>
+        `).join('');
+
+        galleryCounter.textContent = `01/${String(product.images.length).padStart(2, '0')}`;
+        galleryTrack.scrollLeft = 0;
+
+        updateModalFavButton(product.id);
+        renderModalSizes();
+
+        const modal = document.getElementById('product-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+        const sheet = document.getElementById('modal-sheet');
+
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('overflow-hidden');
+
+        // Trigger native iOS sheet entrance & background scale-down on next frame
+        requestAnimationFrame(() => {
+          setBackgroundDepthActive(true);
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          sheet.classList.remove('translate-y-full');
+          sheet.classList.add('translate-y-0');
+        });
+
+        triggerHapticImpact('light');
+      }
+
+      function closeProductModal() {
+        const modal = document.getElementById('product-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+        const sheet = document.getElementById('modal-sheet');
+
+        setBackgroundDepthActive(false);
+        backdrop.classList.add('opacity-0');
+        backdrop.classList.remove('opacity-100');
+        sheet.classList.add('translate-y-full');
+        sheet.classList.remove('translate-y-0');
+
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('overflow-hidden');
+          state.modalProductId = null;
+        }, 440);
+      }
+
+      /* ---------------------------------------------------------
+         7B. PROFILE EDIT RIGHT DRAWER LOGIC (FILEREADER + STORAGE)
+      --------------------------------------------------------- */
+      function updateEditAvatarPreview() {
+        const previewEl = document.getElementById('edit-avatar-preview');
+        const clearBtn = document.getElementById('edit-avatar-clear-btn');
+        const draftName = document.getElementById('edit-name-input').value.trim() || getEffectiveProfile().name;
+
+        renderAvatarElement(previewEl, state.editDraftPhotoUrl, draftName);
+
+        if (state.editDraftPhotoUrl) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
+
+      function openProfileEditDrawer() {
+        const profile = getEffectiveProfile();
+        state.profileEditOpen = true;
+        state.editDraftPhotoUrl = profile.photoUrl || null;
+
+        document.getElementById('edit-name-input').value = profile.name;
+        document.getElementById('edit-phone-input').value = profile.phone;
+        document.getElementById('edit-email-input').value = profile.email;
+        document.getElementById('edit-avatar-input').value = '';
+        updateEditAvatarPreview();
+
+        const modal = document.getElementById('profile-edit-modal');
+        const backdrop = document.getElementById('profile-edit-backdrop');
+        const panel = document.getElementById('profile-edit-panel');
+
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('overflow-hidden');
+
+        requestAnimationFrame(() => {
+          setBackgroundDepthActive(true);
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          panel.classList.remove('translate-x-full');
+          panel.classList.add('translate-x-0');
+        });
+
+        triggerHapticImpact('light');
+      }
+
+      function closeProfileEditDrawer() {
+        if (!state.profileEditOpen) return;
+        const modal = document.getElementById('profile-edit-modal');
+        const backdrop = document.getElementById('profile-edit-backdrop');
+        const panel = document.getElementById('profile-edit-panel');
+
+        state.profileEditOpen = false;
+        setBackgroundDepthActive(false);
+        backdrop.classList.add('opacity-0');
+        backdrop.classList.remove('opacity-100');
+        panel.classList.add('translate-x-full');
+        panel.classList.remove('translate-x-0');
+
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('overflow-hidden');
+        }, 440);
+      }
+
+      /**
+       * Reads selected image via FileReader and compresses to a lightweight square data URL
+       * so it stores reliably in localStorage.
+       */
+      function handleAvatarFileChange(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Выберите файл изображения');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const rawDataUrl = event.target && event.target.result;
+          if (!rawDataUrl) return;
+
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const size = 256;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              state.editDraftPhotoUrl = canvas.toDataURL('image/jpeg', 0.82);
+            } catch (err) {
+              state.editDraftPhotoUrl = rawDataUrl;
+            }
+            updateEditAvatarPreview();
+            triggerHapticImpact('light');
+            showToast('Фото загружено');
+          };
+          img.onerror = () => {
+            state.editDraftPhotoUrl = rawDataUrl;
+            updateEditAvatarPreview();
+          };
+          img.src = rawDataUrl;
+        };
+        reader.onerror = () => showToast('Не удалось прочитать файл');
+        reader.readAsDataURL(file);
+      }
+
+      function saveProfileEdits() {
+        const nameVal = document.getElementById('edit-name-input').value.trim();
+        const phoneVal = document.getElementById('edit-phone-input').value.trim();
+        const emailVal = document.getElementById('edit-email-input').value.trim();
+
+        state.profileCustom = {
+          name: nameVal || telegramUser.full_name,
+          photoUrl: state.editDraftPhotoUrl || null,
+          phone: phoneVal || DEFAULT_CONTACTS.phone,
+          email: emailVal || DEFAULT_CONTACTS.email
+        };
+
+        savePersistedState();
+        renderProfile();
+        updatePageHeader(false);
+        triggerHapticNotification('success');
+        closeProfileEditDrawer();
+        showToast('Профиль сохранён');
+      }
+
+      function resetProfileToTelegramDefaults() {
+        state.profileCustom = null;
+        state.editDraftPhotoUrl = telegramUser.photo_url || null;
+        savePersistedState();
+        renderProfile();
+        updatePageHeader(false);
+        triggerHapticImpact('light');
+        closeProfileEditDrawer();
+        showToast(telegramUser.isTelegramEnv ? 'Данные Telegram восстановлены' : 'Сброшено до профиля Гостя');
+      }
+
+      /* ---------------------------------------------------------
+         8. CART, FAVORITES & CHECKOUT ACTIONS
+      --------------------------------------------------------- */
+      function toggleFavorite(productId) {
+        const idx = state.favorites.indexOf(productId);
+        if (idx === -1) {
+          state.favorites.push(productId);
+          showToast('Добавлено в избранное');
+        } else {
+          state.favorites.splice(idx, 1);
+          showToast('Удалено из избранного');
+        }
+        triggerHapticImpact('light');
+        savePersistedState();
+        renderNavigation();
+        if (state.activeTab === 'catalog') renderCatalog();
+        if (state.activeTab === 'favorites') renderFavorites();
+        if (state.activeTab === 'profile') renderProfile();
+        if (state.modalProductId === productId) updateModalFavButton(productId);
+      }
+
+      function addCurrentModalProductToCart() {
+        const product = getProductById(state.modalProductId);
+        if (!product) return;
+
+        const size = state.modalSelectedSize;
+        const existing = state.cart.find((item) => item.productId === product.id && item.size === size);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ productId: product.id, size, qty: 1 });
+        }
+
+        // Required light haptic feedback on add to cart
+        triggerHapticImpact('light');
+        savePersistedState();
+        renderNavigation();
+        if (state.activeTab === 'cart') renderCart();
+
+        showToast(`${product.brand} (EU ${size}) в корзине`);
+        closeProductModal();
+      }
+
+      function generateReceiptNumber() {
+        const randomPart = Math.floor(1000 + Math.random() * 9000);
+        return `ML-2026-${randomPart}`;
+      }
+
+      function formatCurrentDateTime() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}, ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
+      /**
+       * Completes order, sends structured JSON to Telegram.WebApp.sendData(),
+       * saves order into profile history, and opens digital receipt modal.
+       */
+      function submitOrder() {
+        if (state.cart.length === 0) return;
+
+        const orderItems = state.cart.map((item) => {
+          const product = getProductById(item.productId);
+          return {
+            productId: product.id,
+            brand: product.brand,
+            name: product.name,
+            sku: product.sku,
+            size: item.size,
+            qty: item.qty,
+            price: product.price
+          };
+        });
+
+        const subtotal = orderItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const deliveryCost = DELIVERY_COST[state.delivery] || 0;
+        const total = subtotal + deliveryCost;
+        const receiptId = generateReceiptNumber();
+        const timestamp = formatCurrentDateTime();
+
+        const orderRecord = {
+          id: receiptId,
+          date: timestamp,
+          delivery: state.delivery,
+          deliveryLabel: state.delivery === 'courier' ? 'Курьер' : 'ПВЗ',
+          subtotal,
+          deliveryCost,
+          total,
+          status: 'ОФОРМЛЕН',
+          items: orderItems
+        };
+
+        // Payload dispatched to Telegram Bot backend via WebApp.sendData()
+        const activeProfile = getEffectiveProfile();
+        const telegramPayload = {
+          store: 'MONOLITH KICKS',
+          order_id: receiptId,
+          user: {
+            id: telegramUser.id,
+            username: activeProfile.username,
+            name: activeProfile.name,
+            phone: activeProfile.phone,
+            email: activeProfile.email
+          },
+          delivery_method: state.delivery,
+          currency: 'RUB',
+          subtotal,
+          delivery_cost: deliveryCost,
+          total,
+          items: orderItems.map((i) => ({
+            sku: i.sku,
+            title: `${i.brand} ${i.name}`,
+            size_eu: i.size,
+            qty: i.qty,
+            unit_price: i.price
+          }))
+        };
+
+        try {
+          if (tg && typeof tg.sendData === 'function') {
+            tg.sendData(JSON.stringify(telegramPayload));
+          }
+        } catch (err) {
+          console.warn('Telegram.WebApp.sendData fallback (browser preview):', err);
+        }
+
+        triggerHapticNotification('success');
+
+        // Store order in history and clear cart
+        state.orders.unshift(orderRecord);
+        state.cart = [];
+        state.lastReceipt = orderRecord;
+        savePersistedState();
+
+        renderCart();
+        renderNavigation();
+        renderProfile();
+        openReceiptModal(orderRecord);
+      }
+
+      function openReceiptModal(order) {
+        document.getElementById('receipt-number').textContent = `#${order.id}`;
+        document.getElementById('receipt-date').textContent = order.date;
+        document.getElementById('receipt-delivery').textContent = `${order.deliveryLabel} (${formatPrice(order.deliveryCost)})`;
+        document.getElementById('receipt-total').textContent = formatPrice(order.total);
+
+        document.getElementById('receipt-items').innerHTML = order.items.map((item) => `
+          <div class="flex items-center justify-between text-[11px] gap-2">
+            <span class="text-[#CBD5E1] truncate">${item.brand} ${item.name}</span>
+            <span class="font-mono text-[#94A3B8] shrink-0">EU ${item.size} ×${item.qty}</span>
+          </div>
+        `).join('');
+
+        const modal = document.getElementById('receipt-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('overflow-hidden');
+        setBackgroundDepthActive(true);
+      }
+
+      function closeReceiptModal(targetTab = 'catalog') {
+        const modal = document.getElementById('receipt-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('overflow-hidden');
+        setBackgroundDepthActive(false);
+        if (targetTab) switchTab(targetTab);
+      }
+
+      /* ---------------------------------------------------------
+         9. EVENT LISTENERS, SWIPE GALLERIES & TOUCH GESTURES
+      --------------------------------------------------------- */
+      function bindEvents() {
+        // Bottom Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-tab');
+            triggerHapticImpact('light');
+            switchTab(tab);
+          });
+        });
+
+        // Empty-state navigation shortcuts
+        document.querySelectorAll('[data-goto]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            triggerHapticImpact('light');
+            switchTab(btn.getAttribute('data-goto'));
+          });
+        });
+
+        // Search Input & Clear Button
+        const searchInput = document.getElementById('search-input');
+        const searchClear = document.getElementById('search-clear');
+
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          searchClear.classList.toggle('hidden', state.searchQuery.length === 0);
+          renderCatalog();
+        });
+
+        searchClear.addEventListener('click', () => {
+          state.searchQuery = '';
+          searchInput.value = '';
+          searchClear.classList.add('hidden');
+          triggerHapticImpact('light');
+          renderCatalog();
+        });
+
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+          state.selectedBrand = 'Все';
+          state.searchQuery = '';
+          searchInput.value = '';
+          searchClear.classList.add('hidden');
+          triggerHapticImpact('light');
+          renderBrandFilters();
+          renderCatalog();
+        });
+
+        // Brand Filter Pills
+        document.getElementById('brand-filters').addEventListener('click', (e) => {
+          const pill = e.target.closest('.brand-pill');
+          if (!pill) return;
+          state.selectedBrand = pill.getAttribute('data-brand');
+          triggerHapticImpact('light');
+          renderBrandFilters();
+          renderCatalog();
+        });
+
+        // Product Card, Gallery Dots & Favorite Delegation (Catalog + Favorites Grids)
+        ['catalog-grid', 'favorites-grid'].forEach((gridId) => {
+          const gridEl = document.getElementById(gridId);
+
+          // Sync card swipe dots on horizontal scroll (capture phase)
+          gridEl.addEventListener('scroll', (e) => {
+            const track = e.target;
+            if (!track.classList || !track.classList.contains('card-gallery-track')) return;
+            const dots = track.parentElement && track.parentElement.querySelector('.card-gallery-dots');
+            syncGalleryDots(track, dots);
+          }, true);
+
+          gridEl.addEventListener('click', (e) => {
+            const favBtn = e.target.closest('[data-fav-toggle]');
+            if (favBtn) {
+              e.stopPropagation();
+              toggleFavorite(favBtn.getAttribute('data-fav-toggle'));
+              return;
+            }
+
+            const dotBtn = e.target.closest('[data-card-dot]');
+            if (dotBtn) {
+              e.stopPropagation();
+              const idx = Number(dotBtn.getAttribute('data-card-dot'));
+              const frame = dotBtn.closest('.card-gallery-dots').parentElement;
+              const track = frame && frame.querySelector('.card-gallery-track');
+              if (track) {
+                track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+                triggerHapticImpact('light');
+              }
+              return;
+            }
+
+            const card = e.target.closest('.product-card');
+            if (card) {
+              openProductModal(card.getAttribute('data-product-id'));
+            }
+          });
+        });
+
+        // Modal Swipe Gallery Scroll & Dot Click Sync
+        const modalGalleryTrack = document.getElementById('modal-gallery-track');
+        const modalGalleryDots = document.getElementById('modal-gallery-dots');
+        const modalGalleryCounter = document.getElementById('modal-gallery-counter');
+
+        modalGalleryTrack.addEventListener('scroll', () => {
+          syncGalleryDots(modalGalleryTrack, modalGalleryDots, modalGalleryCounter);
+        }, { passive: true });
+
+        modalGalleryDots.addEventListener('click', (e) => {
+          const dot = e.target.closest('[data-modal-dot]');
+          if (!dot) return;
+          const idx = Number(dot.getAttribute('data-modal-dot'));
+          modalGalleryTrack.scrollTo({ left: idx * modalGalleryTrack.clientWidth, behavior: 'smooth' });
+          triggerHapticImpact('light');
+        });
+
+        // Product Modal Interactions
+        document.getElementById('modal-backdrop').addEventListener('click', closeProductModal);
+        document.getElementById('modal-close-btn').addEventListener('click', closeProductModal);
+
+        document.getElementById('modal-fav-btn').addEventListener('click', () => {
+          if (state.modalProductId) toggleFavorite(state.modalProductId);
+        });
+
+        document.getElementById('modal-sizes').addEventListener('click', (e) => {
+          const sizeBtn = e.target.closest('.size-btn');
+          if (!sizeBtn) return;
+          state.modalSelectedSize = Number(sizeBtn.getAttribute('data-size'));
+          triggerHapticImpact('light');
+          renderModalSizes();
+        });
+
+        document.getElementById('modal-add-to-cart').addEventListener('click', addCurrentModalProductToCart);
+
+        // Smooth swipe-down gesture to close bottom sheet
+        let touchStartY = 0;
+        const dragArea = document.getElementById('modal-drag-area');
+        const sheet = document.getElementById('modal-sheet');
+
+        dragArea.addEventListener('touchstart', (e) => {
+          touchStartY = e.touches[0].clientY;
+          sheet.classList.add('transition-none');
+        }, { passive: true });
+
+        dragArea.addEventListener('touchmove', (e) => {
+          const delta = e.touches[0].clientY - touchStartY;
+          if (delta > 0) {
+            sheet.style.transform = `translate(-50%, ${delta}px)`;
+          }
+        }, { passive: true });
+
+        dragArea.addEventListener('touchend', (e) => {
+          const delta = e.changedTouches[0].clientY - touchStartY;
+          sheet.classList.remove('transition-none');
+          sheet.style.transform = '';
+          if (delta > 75) {
+            closeProductModal();
+          }
+        });
+
+        // Cart Quantity & Remove Actions
+        document.getElementById('cart-items').addEventListener('click', (e) => {
+          const incBtn = e.target.closest('[data-cart-inc]');
+          const decBtn = e.target.closest('[data-cart-dec]');
+          const remBtn = e.target.closest('[data-cart-remove]');
+          const openBtn = e.target.closest('[data-open-product]');
+
+          if (incBtn) {
+            const idx = Number(incBtn.getAttribute('data-cart-inc'));
+            if (state.cart[idx]) {
+              state.cart[idx].qty += 1;
+              triggerHapticImpact('light');
+              savePersistedState();
+              renderCart();
+              renderNavigation();
+            }
+          } else if (decBtn) {
+            const idx = Number(decBtn.getAttribute('data-cart-dec'));
+            if (state.cart[idx]) {
+              state.cart[idx].qty -= 1;
+              if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+              triggerHapticImpact('light');
+              savePersistedState();
+              renderCart();
+              renderNavigation();
+            }
+          } else if (remBtn) {
+            const idx = Number(remBtn.getAttribute('data-cart-remove'));
+            state.cart.splice(idx, 1);
+            triggerHapticImpact('light');
+            savePersistedState();
+            renderCart();
+            renderNavigation();
+            showToast('Позиция удалена');
+          } else if (openBtn) {
+            openProductModal(openBtn.getAttribute('data-open-product'));
+          }
+        });
+
+        // Delivery Selector
+        document.getElementById('delivery-options').addEventListener('click', (e) => {
+          const option = e.target.closest('.delivery-option');
+          if (!option) return;
+          state.delivery = option.getAttribute('data-delivery');
+          triggerHapticImpact('light');
+          savePersistedState();
+          renderCart();
+        });
+
+        // Checkout CTA
+        document.getElementById('checkout-btn').addEventListener('click', submitOrder);
+
+        // Receipt Modal Buttons
+        document.getElementById('copy-receipt-btn').addEventListener('click', () => {
+          if (state.lastReceipt) copyTextToClipboard(`#${state.lastReceipt.id}`);
+        });
+        document.getElementById('receipt-close-btn').addEventListener('click', () => closeReceiptModal('catalog'));
+        document.getElementById('receipt-to-orders').addEventListener('click', () => closeReceiptModal('profile'));
+        document.getElementById('receipt-backdrop').addEventListener('click', () => closeReceiptModal('catalog'));
+
+        // Profile Edit Right Drawer Controls
+        document.getElementById('open-edit-profile-btn').addEventListener('click', openProfileEditDrawer);
+        document.getElementById('profile-edit-close-btn').addEventListener('click', closeProfileEditDrawer);
+        document.getElementById('profile-edit-backdrop').addEventListener('click', closeProfileEditDrawer);
+        document.getElementById('save-profile-btn').addEventListener('click', saveProfileEdits);
+        document.getElementById('reset-profile-btn').addEventListener('click', resetProfileToTelegramDefaults);
+
+        document.getElementById('profile-edit-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          saveProfileEdits();
+        });
+
+        document.getElementById('edit-name-input').addEventListener('input', () => {
+          if (!state.editDraftPhotoUrl) updateEditAvatarPreview();
+        });
+
+        document.getElementById('edit-avatar-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleAvatarFileChange(file);
+        });
+
+        document.getElementById('edit-avatar-clear-btn').addEventListener('click', () => {
+          state.editDraftPhotoUrl = null;
+          document.getElementById('edit-avatar-input').value = '';
+          updateEditAvatarPreview();
+          triggerHapticImpact('light');
+        });
+
+        // Keyboard Escape Support
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (state.profileEditOpen) closeProfileEditDrawer();
+            if (state.modalProductId) closeProductModal();
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------
+         10. INITIALIZATION BOOTSTRAP
+      --------------------------------------------------------- */
+      function init() {
+        loadPersistedState();
+        initTelegramWebApp();
+        bindEvents();
+        renderBrandFilters();
+        renderCatalog();
+        renderNavigation();
+        renderProfile();
+        updatePageHeader(true);
+
+        // Smooth bottom entrance for floating pill navigation on startup
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const bottomNav = document.getElementById('bottom-nav');
+            bottomNav.classList.remove('translate-y-24', 'opacity-0');
+            bottomNav.classList.add('translate-y-0', 'opacity-100');
+          }, 70);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
